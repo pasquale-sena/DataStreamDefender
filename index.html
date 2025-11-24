@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Stream Defender: Cybersecurity TD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-modal">
+        <h3>🛡️ Data Stream Defender: Defense-in-Depth Simulator</h3>
+        <p>Your mission is to protect the **Core Data Vault** from cyber threats using **Defense Nodes** (security controls).</p>
+        <p>Success requires implementing **Defense-in-Depth**—layering different controls to catch various attack types.</p>
+        <p>Review the **Defense Rationale** (Help button) for an explanation of how Nodes counter specific Threats.</p>
+        <button id="start-defense-button">START DEFENSE</button>
+    </div>
+    
+    <div id="game-container">
+        </div>
+
+    <div id="control-panel">
+        <h2>📊 System Status</h2>
+        <p>Budget: <span id="budget-display">1000</span> Bits</p>
+        <p>Core HP: <span id="core-hp-display">10</span> / 10</p>
+        <p>Wave: <span id="wave-display">0</span></p>
+
+        <div id="node-placement-buttons">
+            <button id="place-firewall" data-type="Firewall (L4)" onmouseover="showButtonHover(this)" onmouseout="hideButtonHover()">Firewall (100)</button>
+            <button id="place-ids" data-type="IDS/WAF (L7)" onmouseover="showButtonHover(this)" onmouseout="hideButtonHover()">IDS/WAF (150)</button>
+            <button id="place-encryption" data-type="Encryption (Data)" onmouseover="showButtonHover(this)" onmouseout="hideButtonHover()">Encryption (200)</button>
+            <button id="place-auth" data-type="Authentication Gate" onmouseover="showButtonHover(this)" onmouseout="hideButtonHover()">Auth Gate (250)</button>
+        </div>
+        
+        <button id="start-wave">START WAVE</button>
+        <button id="show-help-button">❓ Defense Rationale</button>
+    </div>
+
+    <div id="rationale-modal" style="display: none;">
+        <h2>❓ Defense Rationale (Learning Guide)</h2>
+        <div id="rationale-content">
+            </div>
+        <button id="close-rationale-button">CLOSE [RESUME SYSTEM]</button>
+    </div>
+
+    <div id="instruction-popup" style="display: none;">
+        <h4 id="instruction-title"></h4>
+        <p class="instruction-context"></p>
+        <p class="instruction-defense"></p>
+        <button id="resume-instruction-button">ANALYZE COMPLETE: RESUME</button>
+    </div>
+
+    <div id="wave-complete-modal" style="display: none;">
+        <h2>WAVE <span id="completed-wave-number"></span> SECURED</h2>
+        <p>Budget +200 Bits. Prepare for the next threat stream.</p>
+        <button id="close-wave-complete-button">CONTINUE TO SETUP</button>
+    </div>
+
+    <div id="node-hover-popup" style="display: none;">
+        <h5 id="hover-title"></h5>
+        <p id="hover-function"></p>
+        <p id="hover-rationale"></p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.1/p5.js"></script>
+    <script type="module" src="Threat.js"></script>
+    <script type="module" src="DefenseNode.js"></script>
+    <script type="module" src="GameManager.js"></script>
+    <script type="module" src="Sketch.js"></script>
+
+</body>
+</html>
